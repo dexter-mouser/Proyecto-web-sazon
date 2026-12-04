@@ -11,6 +11,21 @@ function NutricionPage() {
   const [goals, setGoals] = useState(DEFAULT_GOALS)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
+  const dailyGoal = Number.isFinite(goals.dailyGoal) && goals.dailyGoal > 0
+    ? goals.dailyGoal
+    : DEFAULT_GOALS.dailyGoal
+  const consumed = Number.isFinite(goals.consumed) ? Math.max(goals.consumed, 0) : 0
+  const progress = Math.min((consumed / dailyGoal) * 100, 100)
+  const remaining = Math.max(dailyGoal - consumed, 0)
+  const progressLevel = progress >= 100
+    ? 'complete'
+    : progress >= 75
+      ? 'high'
+      : progress >= 50
+        ? 'medium'
+        : progress >= 25
+          ? 'low'
+          : 'initial'
 
   useEffect(() => {
     let isActive = true
@@ -57,8 +72,31 @@ function NutricionPage() {
               <h2 id="calorie-summary-title">Meta diaria</h2>
             </div>
             <p className={styles.summaryValues}>
-              <strong>{goals.dailyGoal.toLocaleString('es-CO')} kcal</strong>
-              <span>Consumido hoy: {goals.consumed.toLocaleString('es-CO')} kcal</span>
+              <strong>{dailyGoal.toLocaleString('es-CO')} kcal</strong>
+              <span>Consumido hoy: {consumed.toLocaleString('es-CO')} kcal</span>
+            </p>
+          </article>
+          <article className={styles.progressCard} aria-labelledby="calorie-progress-title">
+            <div className={styles.progressHeader}>
+              <h2 id="calorie-progress-title">Progreso diario</h2>
+              <strong>{Math.round(progress)}%</strong>
+            </div>
+            <div
+              className={styles.progressTrack}
+              role="progressbar"
+              aria-label="Calorías consumidas"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow={Math.round(progress)}
+            >
+              <span
+                className={`${styles.progressFill} ${styles[progressLevel]}`}
+              />
+            </div>
+            <p className={styles.progressCaption}>
+              {remaining > 0
+                ? `Te faltan ${remaining.toLocaleString('es-CO')} kcal para alcanzar tu meta`
+                : 'Has alcanzado o superado tu meta diaria'}
             </p>
           </article>
         </>

@@ -1,6 +1,7 @@
 import { useSemaforoNutricional } from '../../hooks/useSemaforoNutricional'
 import SemaforoNutricional from '../SemaforoNutricional/SemaforoNutricional'
 import styles from './AnalisisNutricional.module.css'
+import AvisosNutricionales from '../AvisosNutricionales/AvisosNutricionales'
 
 export default function AnalisisNutricional({ idReceta = 1 }) {
   const { semaforo, cargando, error } = useSemaforoNutricional(idReceta)
@@ -13,6 +14,7 @@ export default function AnalisisNutricional({ idReceta = 1 }) {
     <section className={styles['nutricion-analisis']} aria-labelledby="titulo-analisis-nutricional">
       <h2 id="titulo-analisis-nutricional">Análisis nutricional: {semaforo.nombreReceta}</h2>
       <SemaforoNutricional indicadores={semaforo.indicadores} />
+      <AvisosNutricionales avisos={semaforo.avisos} />
     </section>
   )
 }

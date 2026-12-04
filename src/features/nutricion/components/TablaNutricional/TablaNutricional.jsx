@@ -8,7 +8,10 @@ export default function TablaNutricional({ idReceta }) {
 
   return (
     <section className={styles.tarjeta} aria-labelledby="titulo-tabla-nutricional">
-      <h2 id="titulo-tabla-nutricional">Información nutricional</h2>
+      <header className={styles.encabezado}>
+        <h2 id="titulo-tabla-nutricional">Información nutricional</h2>
+        <span>{tabla ? `${tabla.nombreReceta} · elige tu porción` : 'Valores por porción de la receta'}</span>
+      </header>
 
       {cargando && <div role="status">Cargando información nutricional…</div>}
 

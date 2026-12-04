@@ -25,9 +25,9 @@ export default function SelectorPorcion({
               checked={porcionId === id}
               onChange={() => onCambiarPorcion(id)}
             />
-            <span>
+            <span className={styles.porcionTexto}>
               {etiqueta}
-              {gramos ? ` (${gramos} g)` : ''}
+              <small>{gramos ? `${gramos} g` : 'Tú eliges'}</small>
             </span>
           </label>
         ))}

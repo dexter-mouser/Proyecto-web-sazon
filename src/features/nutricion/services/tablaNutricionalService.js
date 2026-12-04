@@ -1,6 +1,7 @@
-import { INFORMACION_NUTRICIONAL } from '../data/tablaNutricionalSeed'
+import { INFORMACION_NUTRICIONAL, MICRONUTRIENTES, NUTRIENTES } from '../data/tablaNutricionalSeed'
 
 const CLAVE_PORCION = 'sazon.nutricion.porcion'
+const CALORIAS_DIARIAS = 2000
 
 const OPCIONES_PORCION = [
   { id: 'media', etiqueta: '½ porción', factor: 0.5 },
@@ -12,11 +13,27 @@ function calcularOpciones(gramosBase) {
   return OPCIONES_PORCION.map(({ id, etiqueta, factor }) => ({ id, etiqueta, gramos: gramosBase * factor }))
 }
 
+function combinarValores(nutrientes, valores) {
+  return nutrientes.map((nutriente) => ({ ...nutriente, valor: valores[nutriente.id] ?? null }))
+}
+
+function construirTabla({ id, nombreReceta, porcion, energia, valores, alergenos }) {
+  return {
+    id,
+    nombreReceta,
+    porcion: { ...porcion },
+    opcionesPorcion: calcularOpciones(porcion.gramos),
+    energia: { valor: energia, unidad: 'kcal', valorDiario: CALORIAS_DIARIAS },
+    nutrientes: combinarValores(NUTRIENTES, valores),
+    micronutrientes: combinarValores(MICRONUTRIENTES, valores),
+    alergenos: [...alergenos],
+  }
+}
+
 export const tablaNutricionalService = {
   async obtenerNutricionPorReceta(idReceta) {
     const informacion = INFORMACION_NUTRICIONAL.find((item) => item.idReceta === idReceta)
-    if (!informacion) return null
-    return { ...structuredClone(informacion), opcionesPorcion: calcularOpciones(informacion.porcion.gramos) }
+    return informacion ? construirTabla(informacion) : null
   },
 
   leerPorcionGuardada() {

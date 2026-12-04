@@ -1,6 +1,7 @@
 import styles from './NutricionPage.module.css'
 import PerfilAlimentario from './components/PerfilAlimentario/PerfilAlimentario'
 import ConfiguracionNutricional from './components/ConfiguracionNutricional/ConfiguracionNutricional'
+import FiltrosRestriccion from './components/FiltrosRestriccion/FiltrosRestriccion'
 
 // Asignación de HU del equipo de nutrición:
 // SP — HU 4.1.1
@@ -25,6 +26,7 @@ function NutricionPage() {
       <p>Configura preferencias alimentarias y consulta recomendaciones orientadas a bienestar.</p>
       <PerfilAlimentario />
       <ConfiguracionNutricional />
+      <FiltrosRestriccion />
     </section>
   )
 }

@@ -91,25 +91,6 @@
   transition: width var(--transition-normal);
 }
 
-.initial {
-  width: 12%;
-}
-
-.low {
-  width: 25%;
-}
-
-.medium {
-  width: 50%;
-}
-
-.high {
-  width: 75%;
-}
-
-.complete {
-  width: 100%;
-}
 
 .progressCaption {
   font-size: var(--text-sm);

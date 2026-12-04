@@ -7,6 +7,22 @@ const DEFAULT_GOALS = {
   consumed: 1120,
 }
 
+function normalizeGoals(data) {
+  if (!data) return DEFAULT_GOALS
+
+  const dailyGoal = Number(data.metaDiaria ?? data.dailyGoal)
+  const consumed = Number(data.consumidoHoy ?? data.consumed)
+
+  return {
+    dailyGoal: Number.isFinite(dailyGoal) && dailyGoal > 0
+      ? dailyGoal
+      : DEFAULT_GOALS.dailyGoal,
+    consumed: Number.isFinite(consumed) && consumed >= 0
+      ? consumed
+      : DEFAULT_GOALS.consumed,
+  }
+}
+
 function NutricionPage() {
   const [goals, setGoals] = useState(DEFAULT_GOALS)
   const [isLoading, setIsLoading] = useState(true)
@@ -17,16 +33,6 @@ function NutricionPage() {
   const consumed = Number.isFinite(goals.consumed) ? Math.max(goals.consumed, 0) : 0
   const progress = Math.min((consumed / dailyGoal) * 100, 100)
   const remaining = Math.max(dailyGoal - consumed, 0)
-  const progressLevel = progress >= 100
-    ? 'complete'
-    : progress >= 75
-      ? 'high'
-      : progress >= 50
-        ? 'medium'
-        : progress >= 25
-          ? 'low'
-          : 'initial'
-
   useEffect(() => {
     let isActive = true
 
@@ -34,10 +40,7 @@ function NutricionPage() {
       try {
         const data = await nutricionService.getMetasDiarias()
         if (isActive && data) {
-          setGoals({
-            dailyGoal: Number(data.metaDiaria ?? data.dailyGoal ?? DEFAULT_GOALS.dailyGoal),
-            consumed: Number(data.consumidoHoy ?? data.consumed ?? DEFAULT_GOALS.consumed),
-          })
+          setGoals(normalizeGoals(data))
         }
       } catch {
         if (isActive) {
@@ -90,7 +93,8 @@ function NutricionPage() {
               aria-valuenow={Math.round(progress)}
             >
               <span
-                className={`${styles.progressFill} ${styles[progressLevel]}`}
+                className={styles.progressFill}
+                style={{ width: `${progress}%` }}
               />
             </div>
             <p className={styles.progressCaption}>

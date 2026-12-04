@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useRecetasFiltradas } from '../../hooks/useRecetasFiltradas'
 import styles from './FiltrosRestriccion.module.css'
 
 const RESTRICCIONES = [
@@ -12,6 +13,7 @@ const RESTRICCIONES = [
 
 export default function FiltrosRestriccion() {
   const [activos, setActivos] = useState([])
+  const { recetas, cargando, error } = useRecetasFiltradas(activos)
 
   function alternar(nombre) {
     if (activos.includes(nombre)) {
@@ -44,6 +46,26 @@ export default function FiltrosRestriccion() {
           )
         })}
       </ul>
+
+      {cargando && <p role="status">Cargando recetas…</p>}
+      {error && <p role="alert">{error}</p>}
+      {!cargando && !error && recetas.length === 0 && (
+        <p role="alert" className={styles.vacio}>
+          Ninguna receta cumple con todos los filtros que elegiste. Prueba quitando alguno.
+        </p>
+      )}
+
+      {recetas.length > 0 && (
+        <ul className={styles.listaRecetas} role="list">
+          {recetas.map((receta) => (
+            <li key={receta.id} className={styles.tarjeta}>
+              <h3>{receta.nombre}</h3>
+              <p>{receta.descripcion}</p>
+              <p className={styles.etiquetas}>{receta.restricciones.join(' · ')}</p>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   )
 }

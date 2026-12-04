@@ -13,7 +13,7 @@ const RESTRICCIONES = [
 
 export default function FiltrosRestriccion() {
   const [activos, setActivos] = useState([])
-  const { recetas, cargando, error } = useRecetasFiltradas(activos)
+  const { recetas, perfil, cargando, error } = useRecetasFiltradas(activos)
 
   function alternar(nombre) {
     if (activos.includes(nombre)) {
@@ -57,13 +57,22 @@ export default function FiltrosRestriccion() {
 
       {recetas.length > 0 && (
         <ul className={styles.listaRecetas} role="list">
-          {recetas.map((receta) => (
-            <li key={receta.id} className={styles.tarjeta}>
-              <h3>{receta.nombre}</h3>
-              <p>{receta.descripcion}</p>
-              <p className={styles.etiquetas}>{receta.restricciones.join(' · ')}</p>
-            </li>
-          ))}
+          {recetas.map((receta) => {
+            const advertencias = perfil.filter((item) => !receta.restricciones.includes(item.nombre))
+
+            return (
+              <li key={receta.id} className={styles.tarjeta}>
+                <h3>{receta.nombre}</h3>
+                <p>{receta.descripcion}</p>
+                <p className={styles.etiquetas}>{receta.restricciones.join(' · ')}</p>
+                {advertencias.map((item) => (
+                  <p key={item.nombre} className={styles['nutricion-filtro-advertencia']}>
+                    ⚠ No apta para tu perfil: {item.nombre}
+                  </p>
+                ))}
+              </li>
+            )
+          })}
         </ul>
       )}
     </section>

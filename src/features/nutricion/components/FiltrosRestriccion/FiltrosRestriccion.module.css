@@ -65,6 +65,16 @@
   color: var(--color-text-muted);
 }
 
+.tarjeta .nutricion-filtro-advertencia {
+  justify-self: start;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-full);
+  background: var(--color-danger);
+  color: var(--color-sidebar-text);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
 @media (min-width: 768px) {
   .listaFiltros {
     gap: var(--space-md);

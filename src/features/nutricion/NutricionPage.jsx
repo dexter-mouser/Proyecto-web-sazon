@@ -1,7 +1,6 @@
 import styles from './NutricionPage.module.css'
 import PerfilAlimentario from './components/PerfilAlimentario/PerfilAlimentario'
 import ConfiguracionNutricional from './components/ConfiguracionNutricional/ConfiguracionNutricional'
-import FiltrosRestriccion from './components/FiltrosRestriccion/FiltrosRestriccion'
 
 // Asignación de HU del equipo de nutrición:
 // SP — HU 4.1.1
@@ -13,9 +12,7 @@ import FiltrosRestriccion from './components/FiltrosRestriccion/FiltrosRestricci
 // JMBG — HU 4.3.1
 // JMBG — HU 4.3.2
 // JMBG — HU 4.3.3
-// JDCB — HU 4.4.1
-// JDCB — HU 4.4.2
-// JDCB — HU 4.4.3
+import FiltrosRestriccion from './components/FiltrosRestriccion/FiltrosRestriccion'
 // JDVM — HU 4.5.1
 // JDVM — HU 4.5.2
 // JDVM — HU 4.5.3

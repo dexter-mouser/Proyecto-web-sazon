@@ -1,4 +1,5 @@
 import { RECETAS_NUTRICION } from '../data/semaforoSeed'
+import { perfilAlimentarioService } from './perfilAlimentarioService'
 
 const FACTOR_NIVEL_MODERADO = 0.7
 const RESTRICCION_BAJO_SODIO = 'Bajo en sodio'
@@ -69,4 +70,10 @@ async function obtenerSemaforoPorReceta(idReceta, restriccionesActivas = []) {
   }
 }
 
-export const semaforoService = { obtenerSemaforoPorReceta }
+async function obtenerSemaforoPorPerfilActivo(idReceta) {
+  const perfil = await perfilAlimentarioService.obtenerPerfilAlimentario()
+  const restriccionesActivas = perfil.filter(({ activa }) => activa).map(({ nombre }) => nombre)
+  return obtenerSemaforoPorReceta(idReceta, restriccionesActivas)
+}
+
+export const semaforoService = { obtenerSemaforoPorReceta, obtenerSemaforoPorPerfilActivo }

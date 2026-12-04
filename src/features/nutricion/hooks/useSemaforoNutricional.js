@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { PERFIL_ACTUALIZADO } from '../eventos/perfilEventos'
 import { semaforoService } from '../services/semaforoService'
 
 export function useSemaforoNutricional(idReceta) {
@@ -7,22 +8,32 @@ export function useSemaforoNutricional(idReceta) {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    let vigente = true
+    let activo = true
+    let ultimaPeticion = 0
 
-    async function cargarSemaforo() {
+    async function recalcularSemaforo() {
+      const numeroPeticion = ++ultimaPeticion
+      const esVigente = () => activo && numeroPeticion === ultimaPeticion
+
       try {
-        const resultado = await semaforoService.obtenerSemaforoPorReceta(idReceta)
-        if (vigente) setSemaforo(resultado)
+        const resultado = await semaforoService.obtenerSemaforoPorPerfilActivo(idReceta)
+        if (esVigente()) {
+          setSemaforo(resultado)
+          setError('')
+        }
       } catch {
-        if (vigente) setError('No se pudo calcular el semáforo nutricional.')
+        if (esVigente()) setError('No se pudo calcular el semáforo nutricional.')
       } finally {
-        if (vigente) setCargando(false)
+        if (esVigente()) setCargando(false)
       }
     }
 
-    cargarSemaforo()
+    recalcularSemaforo()
+    window.addEventListener(PERFIL_ACTUALIZADO, recalcularSemaforo)
+
     return () => {
-      vigente = false
+      activo = false
+      window.removeEventListener(PERFIL_ACTUALIZADO, recalcularSemaforo)
     }
   }, [idReceta])
 

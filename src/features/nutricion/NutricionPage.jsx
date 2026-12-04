@@ -13,9 +13,7 @@ import AnalisisNutricional from './components/AnalisisNutricional/AnalisisNutric
 // JMBG — HU 4.3.1
 // JMBG — HU 4.3.2
 // JMBG — HU 4.3.3
-// JDCB — HU 4.4.1
-// JDCB — HU 4.4.2
-// JDCB — HU 4.4.3
+import FiltrosRestriccion from './components/FiltrosRestriccion/FiltrosRestriccion'
 // JDVM — HU 4.5.1
 // JDVM — HU 4.5.2
 // JDVM — HU 4.5.3
@@ -27,6 +25,7 @@ function NutricionPage() {
       <PerfilAlimentario />
       <AnalisisNutricional idReceta={1} />
       <ConfiguracionNutricional />
+      <FiltrosRestriccion />
     </section>
   )
 }

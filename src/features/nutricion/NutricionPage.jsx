@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react'
 import styles from './NutricionPage.module.css'
 import { nutricionService } from './services/nutricionService'
+import PerfilAlimentario from './components/PerfilAlimentario/PerfilAlimentario'
+import ConfiguracionNutricional from './components/ConfiguracionNutricional/ConfiguracionNutricional'
+import AnalisisNutricional from './components/AnalisisNutricional/AnalisisNutricional'
+import TablaNutricional from './components/TablaNutricional/TablaNutricional'
+import FiltrosRestriccion from './components/FiltrosRestriccion/FiltrosRestriccion'
 
 const DEFAULT_GOALS = {
   dailyGoal: 2000,
@@ -33,6 +38,7 @@ function NutricionPage() {
   const consumed = Number.isFinite(goals.consumed) ? Math.max(goals.consumed, 0) : 0
   const progress = Math.min((consumed / dailyGoal) * 100, 100)
   const remaining = Math.max(dailyGoal - consumed, 0)
+
   useEffect(() => {
     let isActive = true
 
@@ -92,10 +98,7 @@ function NutricionPage() {
               aria-valuemax="100"
               aria-valuenow={Math.round(progress)}
             >
-              <span
-                className={styles.progressFill}
-                style={{ width: `${progress}%` }}
-              />
+              <span className={styles.progressFill} style={{ width: `${progress}%` }} />
             </div>
             <p className={styles.progressCaption}>
               {remaining > 0
@@ -105,6 +108,12 @@ function NutricionPage() {
           </article>
         </>
       )}
+
+      <TablaNutricional idReceta={1} />
+      <PerfilAlimentario />
+      <AnalisisNutricional idReceta={1} />
+      <ConfiguracionNutricional />
+      <FiltrosRestriccion />
     </section>
   )
 }

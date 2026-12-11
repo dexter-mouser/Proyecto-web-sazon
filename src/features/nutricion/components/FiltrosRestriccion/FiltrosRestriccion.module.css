@@ -7,31 +7,6 @@
   border-radius: var(--radius-md);
 }
 
-.listaFiltros {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-  list-style: none;
-}
-
-.nutricion-filtro-btn {
-  padding: var(--space-xs) var(--space-md);
-  border: 1px solid var(--color-header-border);
-  border-radius: var(--radius-full);
-  background: var(--color-bg-secondary);
-  color: var(--color-text);
-  font-family: inherit;
-  font-size: var(--text-sm);
-  cursor: pointer;
-}
-
-.activo {
-  border-color: var(--color-green-night);
-  background: var(--color-green-night);
-  color: var(--color-surface);
-  font-weight: 600;
-}
-
 .filtros .vacio {
   padding: var(--space-md);
   background: var(--color-bg-secondary);
@@ -65,21 +40,7 @@
   color: var(--color-text-muted);
 }
 
-.tarjeta .nutricion-filtro-advertencia {
-  justify-self: start;
-  padding: var(--space-xs) var(--space-sm);
-  border-radius: var(--radius-full);
-  background: var(--color-danger);
-  color: var(--color-sidebar-text);
-  font-size: var(--text-xs);
-  font-weight: 600;
-}
-
 @media (min-width: 768px) {
-  .listaFiltros {
-    gap: var(--space-md);
-  }
-
   .listaRecetas {
     grid-template-columns: repeat(2, 1fr);
   }

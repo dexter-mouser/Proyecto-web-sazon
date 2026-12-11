@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
+import { PERFIL_ACTUALIZADO } from '../eventos/perfilEventos'
 import { perfilAlimentarioService } from '../services/perfilAlimentarioService'
 import { recetasFiltroService } from '../services/recetasFiltroService'
 
-export function useRecetasFiltradas(activos) {
+export function useRecetasFiltradas() {
   const [recetas, setRecetas] = useState([])
-  const [perfil, setPerfil] = useState([])
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState('')
 
@@ -13,11 +13,11 @@ export function useRecetasFiltradas(activos) {
 
     async function cargarRecetas() {
       try {
-        const resultado = await recetasFiltroService.obtenerRecetasPorRestricciones(activos)
-        const restriccionesPerfil = await perfilAlimentarioService.obtenerPerfilAlimentario()
+        const perfil = await perfilAlimentarioService.obtenerPerfilAlimentario()
+        const activas = perfil.filter((item) => item.activa).map((item) => item.nombre)
+        const resultado = await recetasFiltroService.obtenerRecetasPorRestricciones(activas)
         if (vigente) {
           setRecetas(resultado)
-          setPerfil(restriccionesPerfil.filter((item) => item.activa))
           setError('')
         }
       } catch {
@@ -28,10 +28,12 @@ export function useRecetasFiltradas(activos) {
     }
 
     cargarRecetas()
+    window.addEventListener(PERFIL_ACTUALIZADO, cargarRecetas)
     return () => {
       vigente = false
+      window.removeEventListener(PERFIL_ACTUALIZADO, cargarRecetas)
     }
-  }, [activos])
+  }, [])
 
-  return { recetas, perfil, cargando, error }
+  return { recetas, cargando, error }
 }
